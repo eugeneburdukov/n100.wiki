@@ -26,24 +26,24 @@ Here is a breakdown of what each part is doing:
 
 3. Video Encoding (The "Shrinker")
 
-`-c:v hevc_vaapi: This is the magic part. It uses the hardware to encode into HEVC (H.265). This format is roughly 50% more efficient than the older H.264 format your original file likely uses.`
+`-c:v hevc_vaapi: This is the magic part. It uses the hardware to encode into HEVC (H.265). This format is roughly 50% more efficient than the older H.264 format your original file likely uses.`````````````
 
-`-qp 20: Sets the Constant Quantization Parameter.`
+`-qp 20: Sets the Constant Quantization Parameter.`````````````
 
 `Think of this as "Fixed Quality."`
 
-20 is very high quality (visually nearly identical to the original).
+`20 is very high quality (visually nearly identical to the original).`
 
-A lower number (like 18) would be even better quality but a larger file; a higher number (like 25) would be a smaller file but lower quality.
+`A lower number (like 18) would be even better quality but a larger file; a higher number (like 25) would be a smaller file but lower quality.`
 
 4. Audio and Subtitles (The "Copy")
 
--map 0: Explicitly tells FFmpeg to grab all streams from the source (Ukrainian audio, English audio, and all subtitle tracks).
+`-map 0: Explicitly tells FFmpeg to grab all streams from the source (Ukrainian audio, English audio, and all subtitle tracks).`
 
--c:a copy -c:s copy: This tells FFmpeg not to touch the audio or subtitles. It simply "unplugs" them from the old file and "plugs" them into the new one. This is instant and uses 0% CPU.
+`-c:a copy -c:s copy: This tells FFmpeg not to touch the audio or subtitles. It simply "unplugs" them from the old file and "plugs" them into the new one. This is instant and uses 0% CPU.`
 
 5. Progress and Output
 
--stats: Forces the single-line progress bar to stay visible (since we hid everything else with loglevel error).
+`-stats: Forces the single-line progress bar to stay visible (since we hid everything else with loglevel error).`
 
-result.mkv: Your final, optimized file.
+`result.mkv: Your final, optimized file.`
