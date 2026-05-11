@@ -1,49 +1,71 @@
-How to transcode files on Intel n100 using integrated graphics:
+🚀 Intel N100 Hardware Transcoding Guide
+This guide explains how to leverage the Intel N100 (Alder Lake-N) integrated graphics to transcode video files using FFmpeg with VA-API (Video Acceleration API). This method ensures high efficiency, low CPU usage, and fast processing.
 
-```bash
+The Optimized Command
+Bash
 ffmpeg -hide_banner -loglevel error -stats \
 -hwaccel vaapi -hwaccel_device /dev/dri/renderD128 -hwaccel_output_format vaapi \
--I "file_to_transcode.mkv" \
+-i "input_file.mkv" \
 -c:v hevc_vaapi -qp 20 -map 0 -c:a copy -c:s copy \
 result.mkv
-```
-
-Here is a breakdown of what each part is doing:
-
+🛠 Command Breakdown
 1. Hardware Acceleration (The "Heavy Lifting")
 
-`-hwaccel vaapi: Tells FFmpeg to use the Video Acceleration API. Instead of using your CPU (which would be slow and hot), it uses the dedicated video chips inside your Intel processor.`
+-hwaccel vaapi
 
-`-hwaccel_device /dev/dri/renderD128: Points specifically to your Intel GPU hardware address.`
+Tells FFmpeg to use the Video Acceleration API. Instead of taxing the CPU cores (making them slow and hot), it utilizes the dedicated ASIC video blocks inside the Intel chip.
 
-`-hwaccel_output_format vaapi: Keeps the video data inside the GPU's memory throughout the process. This avoids "bottlenecks" where data has to travel back and forth to your RAM.`
+-hwaccel_device /dev/dri/renderD128
 
-2. Input and Quiet Mode
+Directly points to the hardware address of the integrated GPU.
 
-`-hide_banner -loglevel error: This silences the "wall of text." It hides the version info and technical metadata, showing you only errors or the progress bar.`
+-hwaccel_output_format vaapi
 
-`-i "Buffy...mkv": The source file you are converting.`
+Ensures the video frames stay within the GPU's memory (VRAM) during the process. This prevents "bottlenecks" caused by data traveling back and forth to the system RAM.
+
+2. Input and Interface Control
+
+-hide_banner -loglevel error
+
+Silences the "wall of text." It hides build configurations and stream metadata, showing only critical errors.
+
+-stats
+
+Forces a single-line progress bar to remain visible so you can monitor speed and time remaining.
+
+-i "input_file.mkv"
+
+The path to your source file.
 
 3. Video Encoding (The "Shrinker")
 
-`-c:v hevc_vaapi: This is the magic part. It uses the hardware to encode into HEVC (H.265). This format is roughly 50% more efficient than the older H.264 format your original file likely uses.`````````````
+-c:v hevc_vaapi
 
-`-qp 20: Sets the Constant Quantization Parameter.`````````````
+Encodes the video into HEVC (H.265) using hardware. This codec is ~50% more efficient than H.264, providing massive space savings at similar quality levels.
 
-`Think of this as "Fixed Quality."`
+-qp 20
 
-`20 is very high quality (visually nearly identical to the original).`
+Sets the Constant Quantization Parameter.
 
-`A lower number (like 18) would be even better quality but a larger file; a higher number (like 25) would be a smaller file but lower quality.`
+20 is the "Sweet Spot": Visually nearly identical to the original.
 
-4. Audio and Subtitles (The "Copy")
+Lower (e.g., 18): Higher quality, larger file size.
 
-`-map 0: Explicitly tells FFmpeg to grab all streams from the source (Ukrainian audio, English audio, and all subtitle tracks).`
+Higher (e.g., 25): Smaller file size, lower quality.
 
-`-c:a copy -c:s copy: This tells FFmpeg not to touch the audio or subtitles. It simply "unplugs" them from the old file and "plugs" them into the new one. This is instant and uses 0% CPU.`
+4. Audio & Subtitles (Stream Mapping)
 
-5. Progress and Output
+-map 0
 
-`-stats: Forces the single-line progress bar to stay visible (since we hid everything else with loglevel error).`
+Ensures all streams (Multiple audio tracks, subtitles, and attachments) are transferred from the source to the destination.
 
-`result.mkv: Your final, optimized file.`
+-c:a copy -c:s copy
+
+The "Stream Copy" flag. It tells FFmpeg to simply "pass through" the audio and subtitles without re-encoding them. This is instantaneous and preserves 100% of the original audio quality.
+
+📈 Expected Performance on N100
+Metric	Expected Value
+Encoding Speed	3x - 12x (Depending on source bitrate)
+CPU Usage	5% - 15%
+Power Draw	Very Low (~6W - 10W TDP)
+Space Savings	~40% to 60% (When converting from H.264)
