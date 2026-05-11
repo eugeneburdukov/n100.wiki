@@ -4,7 +4,7 @@ This guide explains how to leverage the **Intel N100 (Alder Lake-N)** integrated
 
 ---
 
-## 1. The Core Transcode Command
+## The Core Transcode Command
 Use this for testing single files. It uses the GPU to shrink the video while keeping all audio and subtitle tracks original.
 
 ```bash
