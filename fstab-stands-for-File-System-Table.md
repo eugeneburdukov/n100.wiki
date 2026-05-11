@@ -1,4 +1,8 @@
+# 📂 Linux File System Table (fstab) Reference
 
+The `/etc/fstab` file is the configuration registry that tells the **Intel N100** how to automatically mount storage drives at boot. 
+
+---
 
 ```bash
 cat /etc/fstab 
