@@ -22,3 +22,11 @@ Filesystem      Size  Used Avail Use% Mounted on
 * **df (Core Command):** By default, running raw `df` outputs numbers in raw 1-Kilobyte blocks. This makes rapid calculation highly prone to human error (e.g., displaying `342938492` instead of a recognizable size).
 * **-h (Human-Readable Flag):** Instructs the system to automatically compute power-of-two blocks and append metric suffixes. It converts raw numbers into clear, readable expressions like `M` (Megabytes), `G` (Gigabytes), and `T` (Terabytes).
 
+
+# 🔍 Directory Analyzer: T9 Media Library (ncdu)
+When specific drives begin approaching maximum capacity thresholds, use the NCurses Disk Usage (ncdu) analyzer to identify large folders, duplicate data, or expanding caches.
+
+```bash
+ncdu /mnt/t9medialibrary
+```
+
