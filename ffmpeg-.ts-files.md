@@ -48,6 +48,22 @@ ffmpeg -y -hide_banner -loglevel error -stats \
 
 ```
 
+```bash
+ffmpeg -y -hide_banner -loglevel error -stats \
+-init_hw_device vaapi=intel:/dev/dri/renderD128 -filter_hw_device intel \
+-threads 2 \
+-i "Eurovision 2024 - Final FEED HDTV H264 422 1080i MP2&DolbyE-ilya2129.ts" \
+-vf "format=yuv422p,hwupload,scale_vaapi=format=nv12,deinterlace_vaapi" \
+-c:v hevc_vaapi -qp 22 \
+-map 0:v:0 \
+-map 0:a:0 -c:a:0 aac -b:a:0 192k \
+-map 0:a:1 -c:a:1 copy \
+-map 0:a:2 -c:a:2 ac3 -b:a:2 448k \
+-map 0:a:3 -c:a:3 copy \
+"Eurovision Song Contest - Stockholm 2024 (2024).mkv"
+
+```
+
 ---
 
 ### 🛠️ What All the Flags Actually Do
