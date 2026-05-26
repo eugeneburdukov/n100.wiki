@@ -32,6 +32,22 @@ ffmpeg -y -hide_banner -loglevel error -stats \
 
 ```
 
+```bash
+ffmpeg -y -hide_banner -loglevel error -stats \
+-init_hw_device vaapi=intel:/dev/dri/renderD128 -filter_hw_device intel \
+-threads 2 \
+-i "Eurovision.Song.Contest.2016.Final.Feed.1080i.H264.English.Russian.ts" \
+-vf "format=yuv422p,hwupload,scale_vaapi=format=nv12,deinterlace_vaapi" \
+-c:v hevc_vaapi -qp 22 \
+-map 0:v:0 \
+-map 0:a:0 -c:a:0 aac -b:a:0 192k \
+-map 0:a:1 -c:a:1 copy \
+-map 0:a:2 -c:a:2 copy \
+-map 0:a:3 -c:a:3 copy \
+"Eurovision.Song.Contest.2016.Final.mkv"
+
+```
+
 ---
 
 ### 🛠️ What All the Flags Actually Do
