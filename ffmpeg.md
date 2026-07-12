@@ -15,6 +15,19 @@ ffmpeg -hide_banner -loglevel error -stats \
 result.mkv
 ```
 
+## HDR
+
+```bash
+ffmpeg -hide_banner -loglevel error -stats \
+-hwaccel vaapi -hwaccel_device /dev/dri/renderD128 -hwaccel_output_format vaapi \
+-i "Sleepy_Hollow_(1999).mkv" \
+-map 0 \
+-c:v hevc_vaapi -qp 20 -profile:v main10 \
+-color_primaries bt2020 -color_trc smpte2084 -colorspace bt2020nc \
+-c:a copy -c:s copy \
+result.mkv
+```
+
 ### Command Breakdown
 *   **`-hwaccel vaapi`**  Uses Intel's hardware acceleration. Instead of using the CPU, it offloads the work to the dedicated video chips.
 *   **`-hwaccel_device /dev/dri/renderD128`**  Points to the N100 GPU hardware address on your system.
