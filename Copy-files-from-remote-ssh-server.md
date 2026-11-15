@@ -1,8 +1,3 @@
----
-layout: default
-title: Copy Files from Remote SSH Server
----
-
 # Copy Files from Remote SSH Server
 
 Quick reference commands for transferring files and folders from a remote Linux server to a local Mac over SSH.
