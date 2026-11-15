@@ -12,5 +12,5 @@ scp -r 'eugeneb@192.168.1.54:/mnt/t5medialibrary/t5library/t5medialibrary/Movies
 
 ## 2. Using rsync (Resumable Transfer)
 ```bash
-rsync -avP 'eugeneb@192.168.1.54:/mnt/t5medialibrary/t5library/t5medialibrary/Movies/The_Odyssey_(2026)' /Users/eugenebws/Downloads/Movies
+rsync -avP 'eugeneb@192.168.1.54:/mnt/ssd2tb/ssd2tbmedialibrary/Movies/Spider_Man_Brand_New_Day_\(2026\)' /Users/eugenebws/Downloads/Movies/
 ```
